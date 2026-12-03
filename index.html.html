@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harini M | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lavender: #e6dcff;
+  --mint: #d5f5e8;
+  --peach: #ffe2d0;
+  --sky: #d7ebff;
+  --pink: #ffd8e8;
+  --butter: #fff4c9;
+  --ink: #3f3858;
+  --muted: #7a7192;
+  --card: rgba(255, 255, 255, 0.7);
+  --shadow: 0 10px 30px rgba(120, 100, 170, 0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--lavender), var(--sky), var(--mint), var(--peach));
+  background-size: 400% 400%;
+  animation: bgShift 18s ease infinite;
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.blob {
+  position: fixed; border-radius: 50%; filter: blur(60px); opacity: 0.5;
+  z-index: -1; animation: float 14s ease-in-out infinite;
+}
+.b1 { width: 320px; height: 320px; background: var(--pink); top: -80px; left: -80px; }
+.b2 { width: 380px; height: 380px; background: var(--butter); bottom: -120px; right: -100px; animation-delay: -5s; }
+.b3 { width: 240px; height: 240px; background: var(--mint); top: 40%; left: 60%; animation-delay: -9s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -40px); }
+}
+nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  padding: 1rem; background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.6);
+}
+nav a {
+  color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  padding: 0.3rem 0.8rem; border-radius: 20px; transition: background 0.3s;
+}
+nav a:hover { background: var(--lavender); }
+section { padding: 5rem 1.5rem; max-width: 1000px; margin: 0 auto; }
+h2 {
+  font-size: 2rem; text-align: center; margin-bottom: 2.5rem;
+}
+h2 span { display: inline-block; position: relative; }
+h2 span::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+  width: 60px; height: 6px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--pink), var(--sky));
+}
+.card {
+  background: var(--card); border-radius: 24px; padding: 1.8rem;
+  box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px); transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card:hover { transform: translateY(-6px) rotate(-0.3deg); box-shadow: 0 16px 40px rgba(120,100,170,0.25); }
+/* Hero */
+.hero {
+  min-height: 90vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding-top: 3rem;
+}
+.avatar {
+  width: 150px; height: 150px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--lavender), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.2rem; font-weight: 700; color: #fff;
+  box-shadow: 0 0 0 10px rgba(255,255,255,0.5), var(--shadow);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 1.5rem 0 0.3rem; }
+.hero .role {
+  font-family: "Caveat", cursive; font-size: 1.9rem; color: #8a6bc7; min-height: 2.4rem;
+}
+.caret { display: inline-block; width: 2px; background: #8a6bc7; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero p.tag { max-width: 520px; color: var(--muted); margin: 1rem auto 2rem; }
+.btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.btn {
+  text-decoration: none; color: var(--ink); font-weight: 600; padding: 0.8rem 1.6rem;
+  border-radius: 40px; background: #fff; box-shadow: var(--shadow); transition: transform 0.2s;
+}
+.btn.primary { background: linear-gradient(135deg, var(--pink), var(--lavender)); }
+.btn:hover { transform: translateY(-3px) scale(1.03); }
+.scroll-hint { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; animation: float 3s ease-in-out infinite; }
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.about-grid .card:first-child { grid-column: span 2; }
+.stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.stat {
+  flex: 1; min-width: 120px; text-align: center; padding: 1rem; border-radius: 18px;
+  background: var(--mint);
+}
+.stat b { display: block; font-size: 1.6rem; }
+.stat small { color: var(--muted); }
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.project .emoji { font-size: 2.2rem; margin-bottom: 0.6rem; }
+.project h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.project p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.tags span { font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 20px; background: var(--lavender); }
+.project a { color: #8a6bc7; font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+.project a:hover { text-decoration: underline; }
+.c1 { background: linear-gradient(135deg, #fff, var(--mint)); }
+.c2 { background: linear-gradient(135deg, #fff, var(--pink)); }
+.c3 { background: linear-gradient(135deg, #fff, var(--sky)); }
+.c4 { background: linear-gradient(135deg, #fff, var(--peach)); }
+.c5 { background: linear-gradient(135deg, #fff, var(--butter)); }
+/* Skills */
+.skill-group { margin-bottom: 1.5rem; }
+.skill-group h4 { margin-bottom: 0.6rem; color: #8a6bc7; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip {
+  padding: 0.5rem 1rem; border-radius: 30px; background: #fff; font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(120,100,170,0.12); transition: transform 0.2s;
+}
+.chip:hover { transform: scale(1.08) rotate(-2deg); }
+.bars { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.3rem; }
+.bar { height: 10px; border-radius: 10px; background: rgba(255,255,255,0.8); overflow: hidden; }
+.bar i {
+  display: block; height: 100%; width: 0; border-radius: 10px;
+  background: linear-gradient(90deg, var(--pink), var(--lavender), var(--sky));
+  transition: width 1.4s ease;
+}
+/* Timeline */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(var(--pink), var(--sky)); border-radius: 3px;
+}
+.tl-item { position: relative; margin-bottom: 1.5rem; }
+.tl-item::before {
+  content: ""; position: absolute; left: -2rem; top: 1.5rem; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; border: 4px solid var(--lavender);
+}
+.tl-item h3 { font-size: 1.1rem; }
+.tl-item .meta { color: var(--muted); font-size: 0.9rem; }
+/* Certs & hackathons */
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.mini { text-align: center; padding: 1.4rem; }
+.mini .icon { font-size: 1.8rem; }
+.mini h4 { margin: 0.4rem 0 0.2rem; font-size: 0.98rem; }
+.mini small { color: var(--muted); }
+/* Contact */
+.contact { text-align: center; }
+.contact p { color: var(--muted); margin-bottom: 1.5rem; }
+.contact .links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; }
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-grid .card:first-child { grid-column: auto; }
+  nav { gap: 0.4rem; }
+  nav a { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#journey">Journey</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header id="home" class="hero">
+  <div class="avatar">HM</div>
+  <h1>Harini M</h1>
+  <div class="role"><span id="typed"></span><span class="caret"></span></div>
+  <p class="tag">Building practical software with Python, AI and a bit of creative curiosity. Currently a 3rd-year B.Tech AI student at SRM Trichy.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my work</a>
+    <a class="btn" href="https://github.com/harini9272006" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="mailto:harinisimely09@gmail.com">Say hello</a>
+  </div>
+  <div class="scroll-hint">scroll to explore ↓</div>
+</header>
+
+<section id="about" class="reveal">
+  <h2><span>About Me</span></h2>
+  <div class="about-grid">
+    <div class="card">
+      <p>I'm an AI student who enjoys turning ideas into working software. I'm interested in applying programming, AI and machine learning to real problems, from crop health to blood-bank operations to city traffic. I'm looking for a <b>Summer 2027 Software Engineering or Application Engineering internship</b>.</p>
+      <div class="stat-row">
+        <div class="stat"><b>8.52</b><small>CGPA / 10</small></div>
+        <div class="stat"><b>5+</b><small>Projects built</small></div>
+        <div class="stat"><b>4</b><small>Certifications</small></div>
+        <div class="stat"><b>4</b><small>Hackathons</small></div>
+      </div>
+    </div>
+    <div class="card c3">
+      <h3>🎓 Education</h3>
+      <p><b>B.Tech in Artificial Intelligence</b><br>SRM Institute of Science and Technology, Trichy<br><small>Expected 2028</small></p>
+    </div>
+    <div class="card c4">
+      <h3>💡 What I enjoy</h3>
+      <p>Clean code, problem solving, algorithms, and building things people can actually use.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2><span>Projects</span></h2>
+  <div class="projects">
+    <div class="card project c1">
+      <div class="emoji">🌾</div>
+      <h3>AgroSense AI</h3>
+      <p>Agricultural diagnostic platform for crop disease assessment using leaf images, combined with weather and soil context for practical recommendations.</p>
+      <div class="tags"><span>Python</span><span>AI</span><span>Image Analysis</span></div>
+      <a href="https://github.com/harini9272006" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div class="card project c2">
+      <div class="emoji">🩸</div>
+      <h3>BloodCare</h3>
+      <p>Web-based blood management system covering inventory, donor records, hospital requests, reservations and dashboard reporting.</p>
+      <div class="tags"><span>Web</span><span>MySQL</span><span>Dashboard</span></div>
+      <a href="https://github.com/harini9272006" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div class="card project c3">
+      <div class="emoji">🌬️</div>
+      <h3>Smart Commute Shield</h3>
+      <p>AQI prediction app that recommends pollution-aware routes using air-quality and weather data.</p>
+      <div class="tags"><span>Python</span><span>Prediction</span></div>
+      <a href="https://github.com/harini9272006" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div class="card project c4">
+      <div class="emoji">🤖</div>
+      <h3>TrustCare AI</h3>
+      <p>Customer-support chatbot with trust scoring and frustration detection for context-aware replies.</p>
+      <div class="tags"><span>AI</span><span>NLP</span><span>Chatbot</span></div>
+      <a href="https://github.com/harini9272006" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div class="card project c5">
+      <div class="emoji">🚦</div>
+      <h3>CPU Scheduler for Traffic</h3>
+      <p>Applies CPU scheduling concepts to allocate traffic-signal time by density, priority and emergency conditions.</p>
+      <div class="tags"><span>C/C++</span><span>OS</span><span>Algorithms</span></div>
+      <a href="https://github.com/harini9272006" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2><span>Skills</span></h2>
+  <div class="card">
+    <div class="skill-group"><h4>Programming</h4><div class="chips"><span class="chip">Python</span><span class="chip">C/C++</span><span class="chip">JavaScript</span></div></div>
+    <div class="skill-group"><h4>AI / ML</h4><div class="chips"><span class="chip">Artificial Intelligence</span><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">Generative AI</span></div></div>
+    <div class="skill-group"><h4>Algorithms & OS</h4><div class="chips"><span class="chip">CPU Scheduling</span><span class="chip">Round Robin</span><span class="chip">Operating Systems</span></div></div>
+    <div class="skill-group"><h4>Web & Database</h4><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">MySQL</span></div></div>
+    <div class="skill-group"><h4>Tools</h4><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
+    <div class="bars">
+      <div><div class="bar-label"><span>Python</span><span>Strong</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div><div class="bar-label"><span>AI / ML</span><span>Growing</span></div><div class="bar"><i data-w="75"></i></div></div>
+      <div><div class="bar-label"><span>Web Development</span><span>Growing</span></div><div class="bar"><i data-w="65"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="reveal">
+  <h2><span>Journey</span></h2>
+  <div class="timeline">
+    <div class="tl-item card">
+      <h3>Certifications</h3>
+      <p class="meta">IBM · Infosys · MongoDB · Microsoft</p>
+      <p>Getting Started with AI (IBM, 2026) · Deep Learning for Developers (Infosys, 2026) · AI and Innovation (MongoDB, 2026) · Explore Generative AI (Microsoft, 2025)</p>
+    </div>
+    <div class="tl-item card">
+      <h3>Hackathons & Competitions</h3>
+      <p class="meta">Participant</p>
+      <p>AgentX Challenge 2026 · Smart India Hackathon (SIH) 2026 · Dev Hub 2026 · HACK HORIZONS'25</p>
+    </div>
+  </div>
+  <div class="mini-grid" style="margin-top:2rem;">
+    <div class="card mini"><div class="icon">🧠</div><h4>AI & ML</h4><small>Models that learn</small></div>
+    <div class="card mini"><div class="icon">⚙️</div><h4>Systems</h4><small>Scheduling and OS</small></div>
+    <div class="card mini"><div class="icon">🌐</div><h4>Web</h4><small>Clean interfaces</small></div>
+    <div class="card mini"><div class="icon">🏆</div><h4>Hackathons</h4><small>Ideas under pressure</small></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal contact">
+  <h2><span>Let's Connect</span></h2>
+  <div class="card">
+    <p>I'm open to internships and collaborations. Let's build something useful.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:harinisimely09@gmail.com">harinisimely09@gmail.com</a>
+      <a class="btn" href="tel:+919025476674">+91 90254 76674</a>
+      <a class="btn" href="https://github.com/harini9272006" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Designed with pastel dreams · Harini M © 2026</footer>
+
+<script>
+// Typing effect
+const roles = ["AI Student", "Python Developer", "Problem Solver", "Future Engineer"];
+const typed = document.getElementById("typed");
+let r = 0, c = 0, deleting = false;
+function type() {
+  const word = roles[r];
+  typed.textContent = deleting ? word.slice(0, c--) : word.slice(0, c++);
+  let delay = deleting ? 60 : 120;
+  if (!deleting && c > word.length) { deleting = true; delay = 1500; }
+  else if (deleting && c < 0) { deleting = false; r = (r + 1) % roles.length; c = 0; delay = 400; }
+  setTimeout(type, delay);
+}
+type();
+
+// Reveal on scroll and animate skill bars
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("visible");
+      e.target.querySelectorAll("i[data-w]").forEach(bar => bar.style.width = bar.dataset.w + "%");
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
